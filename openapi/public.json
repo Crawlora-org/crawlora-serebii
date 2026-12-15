@@ -1,0 +1,2419 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "serebii.AvailabilityResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/serebii.PokemonAvailabilityResponse"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.EventCategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/serebii.EventCategory"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.EventCategory": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.EventOnlyMovesResponse": {
+      "properties": {
+        "page_title": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "tables": {
+          "items": {
+            "$ref": "#/definitions/serebii.NativeDataTable"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.EventOnlyResearchResponse": {
+      "properties": {
+        "page_title": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "table": {
+          "$ref": "#/definitions/serebii.NativeDataTable"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.EventRecord": {
+      "properties": {
+        "dates": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "focus": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "picture_url": {
+          "description": "PictureURL is the artwork in the row's Picture column, absolute, as the\npage gives it (returned since the maintainer decision of 2026-11-30).",
+          "type": "string"
+        },
+        "source_links": {
+          "items": {
+            "$ref": "#/definitions/serebii.SourceLink"
+          },
+          "type": "array"
+        },
+        "special_move": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.EventsResponse": {
+      "properties": {
+        "category": {
+          "$ref": "#/definitions/serebii.EventCategory"
+        },
+        "records": {
+          "items": {
+            "$ref": "#/definitions/serebii.EventRecord"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.IndexEntry": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.IndexGroup": {
+      "properties": {
+        "entries": {
+          "items": {
+            "$ref": "#/definitions/serebii.IndexEntry"
+          },
+          "type": "array"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.IndexResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/serebii.ReferenceIndexResponse"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.NativeDataCell": {
+      "properties": {
+        "column_span": {
+          "type": "integer"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/serebii.SourceLink"
+          },
+          "type": "array"
+        },
+        "row_span": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.NativeDataRow": {
+      "properties": {
+        "cells": {
+          "items": {
+            "$ref": "#/definitions/serebii.NativeDataCell"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.NativeDataTable": {
+      "properties": {
+        "column_labels": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/serebii.NativeDataRow"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.NativeEventDetailResponse": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string"
+        },
+        "overview": {
+          "type": "string"
+        },
+        "page_title": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "tables": {
+          "items": {
+            "$ref": "#/definitions/serebii.NativeDataTable"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.NewsItem": {
+      "properties": {
+        "department": {
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "$ref": "#/definitions/serebii.PageImage"
+          },
+          "type": "array"
+        },
+        "lines": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/serebii.PageLink"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.NewsPost": {
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "author_url": {
+          "type": "string"
+        },
+        "date_label": {
+          "type": "string"
+        },
+        "intro": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/serebii.NewsItem"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.NewsResponse": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "month": {
+          "type": "string"
+        },
+        "page_title": {
+          "type": "string"
+        },
+        "posts": {
+          "items": {
+            "$ref": "#/definitions/serebii.NewsPost"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.NewsResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/serebii.NewsResponse"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.PageCell": {
+      "properties": {
+        "column_span": {
+          "type": "integer"
+        },
+        "header": {
+          "type": "boolean"
+        },
+        "images": {
+          "items": {
+            "$ref": "#/definitions/serebii.PageImage"
+          },
+          "type": "array"
+        },
+        "lines": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/serebii.PageLink"
+          },
+          "type": "array"
+        },
+        "row_span": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.PageImage": {
+      "properties": {
+        "alt": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.PageLink": {
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.PageRow": {
+      "properties": {
+        "cells": {
+          "items": {
+            "$ref": "#/definitions/serebii.PageCell"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.PageSection": {
+      "properties": {
+        "heading": {
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "$ref": "#/definitions/serebii.PageImage"
+          },
+          "type": "array"
+        },
+        "level": {
+          "type": "string"
+        },
+        "lines": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/serebii.PageLink"
+          },
+          "type": "array"
+        },
+        "tables": {
+          "items": {
+            "$ref": "#/definitions/serebii.PageTable"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.PageTable": {
+      "properties": {
+        "form": {
+          "description": "Form is the nearest preceding form label on Pokémon GO pages, such as\n\"Normal\" or \"Flying Pikachu\".",
+          "type": "string"
+        },
+        "game_tab": {
+          "description": "GameTab is the label of the game tab that contains the table on pages\nthat switch between games (for example \"Pokémon Legends: Z-A\" and\n\"Pokémon Scarlet/Violet\" on the Scarlet & Violet Pokédex).",
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/serebii.PageRow"
+          },
+          "type": "array"
+        },
+        "section": {
+          "description": "Section is the nearest preceding page section heading (for example\n\"Attacks\", \"Stats\" or \"Locations\").",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title is the text of the table's single-cell title row, when it has one.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.PokemonAvailabilityResponse": {
+      "properties": {
+        "duration_label": {
+          "type": "string"
+        },
+        "page_title": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "tables": {
+          "items": {
+            "$ref": "#/definitions/serebii.PokemonAvailabilityTable"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.PokemonAvailabilityRow": {
+      "properties": {
+        "capture_values": {
+          "items": {
+            "$ref": "#/definitions/serebii.PokemonCaptureValue"
+          },
+          "type": "array"
+        },
+        "egg_distance": {
+          "type": "string"
+        },
+        "hatch_cp": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "pokemon_url": {
+          "type": "string"
+        },
+        "raid_cp": {
+          "type": "string"
+        },
+        "section_heading": {
+          "type": "string"
+        },
+        "shiny_label": {
+          "type": "string"
+        },
+        "types": {
+          "items": {
+            "$ref": "#/definitions/serebii.PokemonTypeLink"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.PokemonAvailabilityTable": {
+      "properties": {
+        "column_labels": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/serebii.PokemonAvailabilityRow"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.PokemonCaptureValue": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.PokemonTypeLink": {
+      "properties": {
+        "icon_url": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.ReferenceIndexResponse": {
+      "properties": {
+        "edition": {
+          "type": "string"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/serebii.IndexGroup"
+          },
+          "type": "array"
+        },
+        "ids": {
+          "description": "IDs is every distinct identifier across the groups, in first-seen order.\nEach value is accepted by the matching detail endpoint.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "resource": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.ReferencePageResponse": {
+      "properties": {
+        "edition": {
+          "description": "Edition is the Pokédex or AttackDex edition the page belongs to (empty\nfor the single-edition AbilityDex, ItemDex and Pokémon GO pages).",
+          "type": "string"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "id": {
+          "description": "ID is the normalized page identifier that was requested.",
+          "type": "string"
+        },
+        "page_title": {
+          "type": "string"
+        },
+        "resource": {
+          "description": "Resource names the page family: pokedex, pokemongo-pokemon, attackdex,\nabilitydex or itemdex.",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "tables": {
+          "items": {
+            "$ref": "#/definitions/serebii.PageTable"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.ReferencePageResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/serebii.ReferencePageResponse"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.SectionPageResponse": {
+      "properties": {
+        "game": {
+          "type": "string"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "page_title": {
+          "type": "string"
+        },
+        "resource": {
+          "type": "string"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/serebii.PageSection"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.SectionPageResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/serebii.SectionPageResponse"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.SourceLink": {
+      "properties": {
+        "column": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.SpotlightHourRecord": {
+      "properties": {
+        "date_label": {
+          "type": "string"
+        },
+        "extra_effects": {
+          "type": "string"
+        },
+        "pokemon_focus": {
+          "type": "string"
+        },
+        "pokemon_links": {
+          "items": {
+            "$ref": "#/definitions/serebii.SourceLink"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.SpotlightHoursResponse": {
+      "properties": {
+        "records": {
+          "items": {
+            "$ref": "#/definitions/serebii.SpotlightHourRecord"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.UnownEventRecord": {
+      "properties": {
+        "available_letters": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "event": {
+          "type": "string"
+        },
+        "event_links": {
+          "items": {
+            "$ref": "#/definitions/serebii.SourceLink"
+          },
+          "type": "array"
+        },
+        "locations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "restrictions": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "serebii.UnownEventsResponse": {
+      "properties": {
+        "records": {
+          "items": {
+            "$ref": "#/definitions/serebii.UnownEventRecord"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/serebii/abilitydex/ability": {
+      "get": {
+        "description": "Returns one ability page as its data tables in source order: names, game text, in-depth effect, overworld effect and the Pokémon that have the ability. Each table keeps its title, cell text, links and image alt text.",
+        "operationId": "serebii-abilitydex-ability",
+        "parameters": [
+          {
+            "description": "Ability id from serebii-abilitydex-ability-list, for example static",
+            "in": "query",
+            "name": "ability",
+            "required": true,
+            "type": "string",
+            "x-example": "static"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.ReferencePageResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a Serebii AbilityDex page",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/abilitydex/ability-list": {
+      "get": {
+        "description": "Returns every ability id linked from Serebii's AbilityDex index, grouped by its A-L and M-Z menus, plus the distinct ids. Each id is the input for serebii-abilitydex-ability. Takes no query parameters.",
+        "operationId": "serebii-abilitydex-ability-list",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.IndexResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the abilities in Serebii's AbilityDex",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/attackdex/move": {
+      "get": {
+        "description": "Returns one move page of a Serebii AttackDex edition as its data tables in source order: names, battle type, category, power, accuracy, PP, effect, move flags, game-specific data and the Pokémon that learn it by level up, TM, egg or tutor. Each table keeps its title, section, cell text, links and image alt text.",
+        "operationId": "serebii-attackdex-move",
+        "parameters": [
+          {
+            "description": "AttackDex edition (generation)",
+            "enum": [
+              "rby",
+              "gs",
+              "rs",
+              "dp",
+              "bw",
+              "xy",
+              "sm",
+              "swsh",
+              "sv",
+              "champions"
+            ],
+            "in": "query",
+            "name": "edition",
+            "required": true,
+            "type": "string",
+            "x-example": "sv"
+          },
+          {
+            "description": "Move id from serebii-attackdex-move-list, for example thunderbolt",
+            "in": "query",
+            "name": "move",
+            "required": true,
+            "type": "string",
+            "x-example": "thunderbolt"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.ReferencePageResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a Serebii AttackDex move page",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/attackdex/move-list": {
+      "get": {
+        "description": "Returns every move id linked from one Serebii AttackDex edition's index, grouped by its A-Z menus, plus the distinct ids. Each id is the move value for serebii-attackdex-move in the same edition.",
+        "operationId": "serebii-attackdex-move-list",
+        "parameters": [
+          {
+            "description": "AttackDex edition (generation)",
+            "enum": [
+              "rby",
+              "gs",
+              "rs",
+              "dp",
+              "bw",
+              "xy",
+              "sm",
+              "swsh",
+              "sv",
+              "champions"
+            ],
+            "in": "query",
+            "name": "edition",
+            "required": true,
+            "type": "string",
+            "x-example": "sv"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.IndexResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the moves in a Serebii AttackDex edition",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/itemdex/item": {
+      "get": {
+        "description": "Returns one item page as its data tables in source order: names, category, game text, effects, purchase and sell prices, locations by game and the Pokémon that hold it in the wild. Each table keeps its title, cell text, links and image alt text.",
+        "operationId": "serebii-itemdex-item",
+        "parameters": [
+          {
+            "description": "Item id from serebii-itemdex-item-list, for example leftovers",
+            "in": "query",
+            "name": "item",
+            "required": true,
+            "type": "string",
+            "x-example": "leftovers"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.ReferencePageResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a Serebii ItemDex page",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/itemdex/item-list": {
+      "get": {
+        "description": "Returns every item id linked from Serebii's ItemDex index, grouped by the page's category menus (Poké Balls, Recovery, Hold Item, Evolutionary Items, Key Items, Berries and others) and its A-Z menus, plus the distinct ids. Each id is the input for serebii-itemdex-item. Takes no query parameters.",
+        "operationId": "serebii-itemdex-item-list",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.IndexResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the items in Serebii's ItemDex",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/news": {
+      "get": {
+        "description": "Returns Serebii's dated news posts across games, anime, TCG and events: the latest-news front page by default, one month's archive with month=YYYY-MM (from 2008-07), or one day's post with date=YYYY-MM-DD. Each post keeps its title, permalink, source date/time label, author, intro lines and department stories with their titles, text lines, links and images in source order.",
+        "operationId": "serebii-news",
+        "parameters": [
+          {
+            "description": "Archive month as YYYY-MM, 2008-07 or later; cannot be combined with date",
+            "in": "query",
+            "name": "month",
+            "type": "string"
+          },
+          {
+            "description": "Single day as YYYY-MM-DD; cannot be combined with month",
+            "in": "query",
+            "name": "date",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.NewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read Serebii news posts",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokedex/pokemon": {
+      "get": {
+        "description": "Returns one species page of a Serebii Pokédex edition as its data tables in source order: names, numbers, gender ratio, types, abilities, weaknesses, hold items, egg groups, evolution chain, forms, locations, flavor text, level-up/TM/egg/tutor move lists and base and max stats. Each table keeps its title, section, game tab (for pages that switch between games such as Legends: Z-A and Scarlet/Violet), cell text, line breaks, links and image alt text. Media is never downloaded.",
+        "operationId": "serebii-pokedex-pokemon",
+        "parameters": [
+          {
+            "description": "Pokédex edition",
+            "enum": [
+              "rby",
+              "gs",
+              "rs",
+              "dp",
+              "bw",
+              "xy",
+              "sm",
+              "swsh",
+              "sv",
+              "champions"
+            ],
+            "in": "query",
+            "name": "edition",
+            "required": true,
+            "type": "string",
+            "x-example": "sv"
+          },
+          {
+            "description": "Species id from serebii-pokedex-pokemon-list: 025 for rby-sm, pikachu for swsh, sv and champions",
+            "in": "query",
+            "name": "pokemon",
+            "required": true,
+            "type": "string",
+            "x-example": "pikachu"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.ReferencePageResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a Serebii Pokédex species page",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokedex/pokemon-list": {
+      "get": {
+        "description": "Returns every species id linked from one Serebii Pokédex edition's index page, grouped by the page's own menus (regional National Dex ranges, A-Z ranges and the regional game Pokédex), plus the distinct ids. Each id is the pokemon value for serebii-pokedex-pokemon in the same edition: a three-digit National Dex number for rby through sm, or a name slug for swsh, sv and champions.",
+        "operationId": "serebii-pokedex-pokemon-list",
+        "parameters": [
+          {
+            "description": "Pokédex edition",
+            "enum": [
+              "rby",
+              "gs",
+              "rs",
+              "dp",
+              "bw",
+              "xy",
+              "sm",
+              "swsh",
+              "sv",
+              "champions"
+            ],
+            "in": "query",
+            "name": "edition",
+            "required": true,
+            "type": "string",
+            "x-example": "sv"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.IndexResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the species in a Serebii Pokédex edition",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/communityday/{filename}": {
+      "get": {
+        "description": "Returns the public tables from one native Community Day detail page. Linked pages and media are not fetched.",
+        "operationId": "serebii-pokemongo-event-detail-community-day",
+        "parameters": [
+          {
+            "description": "Native event page filename returned by the Community Day list",
+            "in": "path",
+            "name": "filename",
+            "required": true,
+            "type": "string",
+            "x-example": "november2026.shtml"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.NativeEventDetailResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Serebii Pokémon GO Community Day page",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/eggs": {
+      "get": {
+        "description": "Returns the complete native eggs.shtml table, including its distance and special-source section rows in published order. Preserves Pokémon/form names, type links, shiny labels, literal egg-distance labels and hatch CP. Section rows remain explicit; no hatch probabilities, encounter dates or availability windows are computed. Takes no query parameters.",
+        "operationId": "serebii-pokemongo-eggs",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.AvailabilityResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read Serebii Pokémon GO egg pools",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/event-categories": {
+      "get": {
+        "description": "Returns the nine native event category pages linked from the Pokémon GO event index.",
+        "operationId": "serebii-pokemongo-event-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.EventCategoriesResponse"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Serebii Pokémon GO event category pages",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/event-only-moves": {
+      "get": {
+        "description": "Returns Serebii's Fast Attacks and Charge Attacks tables for moves identified as event-only.",
+        "operationId": "serebii-pokemongo-event-only-moves",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.EventOnlyMovesResponse"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Serebii Pokémon GO event-only move tables",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/event-only-research": {
+      "get": {
+        "description": "Returns the rows from Serebii's Event Only Field Research table.",
+        "operationId": "serebii-pokemongo-event-only-research",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.EventOnlyResearchResponse"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Serebii Pokémon GO event-only field research",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/events": {
+      "get": {
+        "description": "Returns the rows from one native Serebii Pokémon GO event category page, preserving source order and date labels.",
+        "operationId": "serebii-pokemongo-events",
+        "parameters": [
+          {
+            "description": "Native event page filename from event-categories",
+            "enum": [
+              "events.shtml",
+              "reallifeevents.shtml",
+              "ticketevents.shtml",
+              "communityday.shtml",
+              "raidday.shtml",
+              "maxbattleday.shtml",
+              "incenseday.shtml",
+              "limitedresearchday.shtml",
+              "hatchday.shtml"
+            ],
+            "in": "query",
+            "name": "category",
+            "required": true,
+            "type": "string",
+            "x-example": "events.shtml"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.EventsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List events from a Serebii Pokémon GO category page",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/events/{filename}": {
+      "get": {
+        "description": "Returns the public tables from one native Global Events detail page. Linked pages and media are not fetched.",
+        "operationId": "serebii-pokemongo-event-detail-global",
+        "parameters": [
+          {
+            "description": "Native event page filename returned by the Global Events list",
+            "in": "path",
+            "name": "filename",
+            "required": true,
+            "type": "string",
+            "x-example": "worldspaceweek.shtml"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.NativeEventDetailResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Serebii Pokémon GO global event page",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/hatchday/{filename}": {
+      "get": {
+        "description": "Returns the public tables from one native Hatch Day detail page. Linked pages and media are not fetched.",
+        "operationId": "serebii-pokemongo-event-detail-hatch-day",
+        "parameters": [
+          {
+            "description": "Native event page filename returned by the Hatch Day list",
+            "in": "path",
+            "name": "filename",
+            "required": true,
+            "type": "string",
+            "x-example": "sandileday.shtml"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.NativeEventDetailResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Serebii Pokémon GO Hatch Day page",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/incenseday/{filename}": {
+      "get": {
+        "description": "Returns the public tables from one native Incense Day detail page. Linked pages and media are not fetched.",
+        "operationId": "serebii-pokemongo-event-detail-incense-day",
+        "parameters": [
+          {
+            "description": "Native event page filename returned by the Incense Day list",
+            "in": "path",
+            "name": "filename",
+            "required": true,
+            "type": "string",
+            "x-example": "skorupiday.shtml"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.NativeEventDetailResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Serebii Pokémon GO Incense Day page",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/limitedresearchday/{filename}": {
+      "get": {
+        "description": "Returns the public tables from one native Research Day detail page. Linked pages and media are not fetched.",
+        "operationId": "serebii-pokemongo-event-detail-research-day",
+        "parameters": [
+          {
+            "description": "Native event page filename returned by the Research Day list",
+            "in": "path",
+            "name": "filename",
+            "required": true,
+            "type": "string",
+            "x-example": "celestialday.shtml"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.NativeEventDetailResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Serebii Pokémon GO Research Day page",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/maxbattleday/{filename}": {
+      "get": {
+        "description": "Returns the public tables from one native Max Battle Day detail page. Linked pages and media are not fetched.",
+        "operationId": "serebii-pokemongo-event-detail-max-battle-day",
+        "parameters": [
+          {
+            "description": "Native event page filename returned by the Max Battle Day list",
+            "in": "path",
+            "name": "filename",
+            "required": true,
+            "type": "string",
+            "x-example": "eternatusreturns.shtml"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.NativeEventDetailResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Serebii Pokémon GO Max Battle Day page",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/page": {
+      "get": {
+        "description": "Returns one of 21 Serebii Pokémon GO reference pages as its data tables in source order, nothing filtered: the shiny list (number, picture, name, types and how each form is available), every fast and charged move with PvE and PvP values and the Pokémon that know it, shadow Pokémon, evolutions with candy costs, Mega evolutions, Max Battle and Power Spot lists, buddy distances, region exclusives, the Field, Special, Masterwork and Timed Research task lists, medals, items, TMs, stickers, backgrounds, GO Battle League seasons, Team GO Rocket takeover events, seasons and weather effects. Each table keeps its section title, cell text, line breaks, links and image alt text (type icons carry the type in the image URL); media is never downloaded. Pages are large (the move list is about 4 MB of HTML and 4 MB of JSON, Field Research about 1.8 MB), so expect a slow read. The event pages (Community Days included), raid boss, egg and Team GO Rocket pages keep their own routes.",
+        "operationId": "serebii-pokemongo-page",
+        "parameters": [
+          {
+            "description": "Pokémon GO list page (the Serebii file name under /pokemongo/)",
+            "enum": [
+              "backgrounds",
+              "buddy",
+              "evolution",
+              "exclusives",
+              "fieldresearch",
+              "gobattleleague",
+              "items",
+              "masterworkresearch",
+              "maxbattles",
+              "medals",
+              "megaevolution",
+              "moves",
+              "seasons",
+              "shadowpokemon",
+              "shiny",
+              "specialresearch",
+              "stickers",
+              "teamgorockettakeovers",
+              "tms",
+              "todaysviewresearch",
+              "weather"
+            ],
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "type": "string",
+            "x-example": "shiny"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.ReferencePageResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a Serebii Pokémon GO list page",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/pokemon": {
+      "get": {
+        "description": "Returns one Pokémon GO species page as its data tables in source order: names, gender, types, flee rate, egg and buddy distances, second charge cost, maximum CP, evolution chain, costumes and forms, obtaining methods, fast, charge, event-only and Max moves with PvE and PvP values per form, base stats and the max stats by trainer level. Each table keeps its title, form label, cell text, links and image alt text. Media is never downloaded.",
+        "operationId": "serebii-pokemongo-pokemon",
+        "parameters": [
+          {
+            "description": "National Dex number from serebii-pokemongo-pokemon-list, for example 025 or 1000",
+            "in": "query",
+            "name": "number",
+            "required": true,
+            "type": "string",
+            "x-example": "025"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.ReferencePageResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a Serebii Pokémon GO Pokédex page",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/pokemon-list": {
+      "get": {
+        "description": "Returns every National Dex number linked from Serebii's Pokémon GO Pokédex index, grouped by regional range, plus the distinct numbers. Each number is the input for serebii-pokemongo-pokemon. Takes no query parameters.",
+        "operationId": "serebii-pokemongo-pokemon-list",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.IndexResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the species in Serebii's Pokémon GO Pokédex",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/raid-bosses": {
+      "get": {
+        "description": "Returns every native current boss table from raidbattles.shtml, preserving source tier headings, duration text, Pokémon identities, type links, shiny labels and published CP/capture values. Dates and values remain publisher strings; no timezone, future availability or local CP calculation is inferred. Illustration tables, editorial prose and media downloads are excluded. Takes no query parameters.",
+        "operationId": "serebii-pokemongo-raid-bosses",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.AvailabilityResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read Serebii Pokémon GO current raid bosses",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/raidday/{filename}": {
+      "get": {
+        "description": "Returns the public tables from one native Raid Day detail page. Linked pages and media are not fetched.",
+        "operationId": "serebii-pokemongo-event-detail-raid-day",
+        "parameters": [
+          {
+            "description": "Native event page filename returned by the Raid Day list",
+            "in": "path",
+            "name": "filename",
+            "required": true,
+            "type": "string",
+            "x-example": "megachandelureday.shtml"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.NativeEventDetailResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Serebii Pokémon GO Raid Day page",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/reallifeevents/{filename}": {
+      "get": {
+        "description": "Returns the public tables from one native Real Life Events detail page. Linked pages and media are not fetched.",
+        "operationId": "serebii-pokemongo-event-detail-real-life",
+        "parameters": [
+          {
+            "description": "Native event page filename returned by the Real Life Events list",
+            "in": "path",
+            "name": "filename",
+            "required": true,
+            "type": "string",
+            "x-example": "pokexcitingtaipei.shtml"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.NativeEventDetailResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Serebii Pokémon GO real-life event page",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/spotlight-hours": {
+      "get": {
+        "description": "Returns rows from Serebii's historical Spotlight Hour table. The source dates are labels and do not represent a current or future schedule.",
+        "operationId": "serebii-pokemongo-spotlight-hours",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.SpotlightHoursResponse"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Serebii Pokémon GO Spotlight Hour archive rows",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/team-go-rocket": {
+      "get": {
+        "description": "Returns the Team GO Rocket page as titled sections: the details text, balloons, grunt team quotes by type, and each leader's current lineup (Pokémon by slot) and obtainable Shadow Pokémon, with each section's text lines, links, images and data tables in source order. Takes no query parameters.",
+        "operationId": "serebii-pokemongo-team-go-rocket",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.SectionPageResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read Serebii's Pokémon GO Team GO Rocket page",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/ticketevents/{filename}": {
+      "get": {
+        "description": "Returns the public tables from one native Ticket Events detail page. Linked pages and media are not fetched.",
+        "operationId": "serebii-pokemongo-event-detail-ticket",
+        "parameters": [
+          {
+            "description": "Native event page filename returned by the Ticket Events list",
+            "in": "path",
+            "name": "filename",
+            "required": true,
+            "type": "string",
+            "x-example": "pokemongofest2023.shtml"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.NativeEventDetailResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Serebii Pokémon GO ticket event page",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/pokemongo/unown-events": {
+      "get": {
+        "description": "Returns the rows from Serebii's Unown Event Locations archive, including source date, event, locations, letters, and restrictions.",
+        "operationId": "serebii-pokemongo-unown-events",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.UnownEventsResponse"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Serebii Pokémon GO Unown event locations",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/scarletviolet/tera-raid-events": {
+      "get": {
+        "description": "Returns the Pokémon Scarlet & Violet Tera Raid Battle event page as titled sections, newest first: each event's dates, featured Pokémon, Tera types, star levels and rewards text, links and images in source order. Takes no query parameters.",
+        "operationId": "serebii-scarletviolet-tera-raid-events",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.SectionPageResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read Serebii's Scarlet & Violet Tera Raid Battle events",
+        "tags": [
+          "serebii"
+        ]
+      }
+    },
+    "/serebii/serial-codes": {
+      "get": {
+        "description": "Returns one game's serial code (Mystery Gift code) event page as titled sections: each distribution's release dates and regions, how codes are obtained, shared codes where published, and the distributed Pokémon or items with their details tables, in source order.",
+        "operationId": "serebii-serial-codes",
+        "parameters": [
+          {
+            "description": "Game section",
+            "enum": [
+              "scarletviolet",
+              "legendsz-a",
+              "pokemonchampions",
+              "pokemonpokopia",
+              "swordshield",
+              "brilliantdiamondshiningpearl",
+              "legendsarceus",
+              "letsgopikachueevee",
+              "ultrasunultramoon",
+              "sunmoon",
+              "xy"
+            ],
+            "in": "query",
+            "name": "game",
+            "required": true,
+            "type": "string",
+            "x-example": "scarletviolet"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/serebii.SectionPageResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a game's Serebii serial code events",
+        "tags": [
+          "serebii"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "serebii"
+    }
+  ]
+}

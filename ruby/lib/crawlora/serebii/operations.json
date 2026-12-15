@@ -1,0 +1,1087 @@
+{
+  "platform": "serebii",
+  "operationCount": 32,
+  "operationIds": [
+    "serebii-abilitydex-ability",
+    "serebii-abilitydex-ability-list",
+    "serebii-attackdex-move",
+    "serebii-attackdex-move-list",
+    "serebii-itemdex-item",
+    "serebii-itemdex-item-list",
+    "serebii-news",
+    "serebii-pokedex-pokemon",
+    "serebii-pokedex-pokemon-list",
+    "serebii-pokemongo-eggs",
+    "serebii-pokemongo-event-categories",
+    "serebii-pokemongo-event-detail-community-day",
+    "serebii-pokemongo-event-detail-global",
+    "serebii-pokemongo-event-detail-hatch-day",
+    "serebii-pokemongo-event-detail-incense-day",
+    "serebii-pokemongo-event-detail-max-battle-day",
+    "serebii-pokemongo-event-detail-raid-day",
+    "serebii-pokemongo-event-detail-real-life",
+    "serebii-pokemongo-event-detail-research-day",
+    "serebii-pokemongo-event-detail-ticket",
+    "serebii-pokemongo-event-only-moves",
+    "serebii-pokemongo-event-only-research",
+    "serebii-pokemongo-events",
+    "serebii-pokemongo-page",
+    "serebii-pokemongo-pokemon",
+    "serebii-pokemongo-pokemon-list",
+    "serebii-pokemongo-raid-bosses",
+    "serebii-pokemongo-spotlight-hours",
+    "serebii-pokemongo-team-go-rocket",
+    "serebii-pokemongo-unown-events",
+    "serebii-scarletviolet-tera-raid-events",
+    "serebii-serial-codes"
+  ],
+  "methods": {
+    "abilitydex_ability": "serebii-abilitydex-ability",
+    "abilitydex_ability_list": "serebii-abilitydex-ability-list",
+    "attackdex_move": "serebii-attackdex-move",
+    "attackdex_move_list": "serebii-attackdex-move-list",
+    "itemdex_item": "serebii-itemdex-item",
+    "itemdex_item_list": "serebii-itemdex-item-list",
+    "news": "serebii-news",
+    "pokedex_pokemon": "serebii-pokedex-pokemon",
+    "pokedex_pokemon_list": "serebii-pokedex-pokemon-list",
+    "pokemongo_event_detail_community_day": "serebii-pokemongo-event-detail-community-day",
+    "pokemongo_eggs": "serebii-pokemongo-eggs",
+    "pokemongo_event_categories": "serebii-pokemongo-event-categories",
+    "pokemongo_event_only_moves": "serebii-pokemongo-event-only-moves",
+    "pokemongo_event_only_research": "serebii-pokemongo-event-only-research",
+    "pokemongo_events": "serebii-pokemongo-events",
+    "pokemongo_event_detail_global": "serebii-pokemongo-event-detail-global",
+    "pokemongo_event_detail_hatch_day": "serebii-pokemongo-event-detail-hatch-day",
+    "pokemongo_event_detail_incense_day": "serebii-pokemongo-event-detail-incense-day",
+    "pokemongo_event_detail_research_day": "serebii-pokemongo-event-detail-research-day",
+    "pokemongo_event_detail_max_battle_day": "serebii-pokemongo-event-detail-max-battle-day",
+    "pokemongo_page": "serebii-pokemongo-page",
+    "pokemongo_pokemon": "serebii-pokemongo-pokemon",
+    "pokemongo_pokemon_list": "serebii-pokemongo-pokemon-list",
+    "pokemongo_raid_bosses": "serebii-pokemongo-raid-bosses",
+    "pokemongo_event_detail_raid_day": "serebii-pokemongo-event-detail-raid-day",
+    "pokemongo_event_detail_real_life": "serebii-pokemongo-event-detail-real-life",
+    "pokemongo_spotlight_hours": "serebii-pokemongo-spotlight-hours",
+    "pokemongo_team_go_rocket": "serebii-pokemongo-team-go-rocket",
+    "pokemongo_event_detail_ticket": "serebii-pokemongo-event-detail-ticket",
+    "pokemongo_unown_events": "serebii-pokemongo-unown-events",
+    "scarletviolet_tera_raid_events": "serebii-scarletviolet-tera-raid-events",
+    "serial_codes": "serebii-serial-codes"
+  },
+  "operations": {
+    "serebii-abilitydex-ability": {
+      "id": "serebii-abilitydex-ability",
+      "method": "GET",
+      "path": "/serebii/abilitydex/ability",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "ability",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Ability id from serebii-abilitydex-ability-list, for example static",
+          "in": "query",
+          "name": "ability",
+          "required": true,
+          "type": "string",
+          "x-example": "static"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-abilitydex-ability-list": {
+      "id": "serebii-abilitydex-ability-list",
+      "method": "GET",
+      "path": "/serebii/abilitydex/ability-list",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-attackdex-move": {
+      "id": "serebii-attackdex-move",
+      "method": "GET",
+      "path": "/serebii/attackdex/move",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "edition",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "rby",
+            "gs",
+            "rs",
+            "dp",
+            "bw",
+            "xy",
+            "sm",
+            "swsh",
+            "sv",
+            "champions"
+          ]
+        },
+        {
+          "name": "move",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "AttackDex edition (generation)",
+          "enum": [
+            "rby",
+            "gs",
+            "rs",
+            "dp",
+            "bw",
+            "xy",
+            "sm",
+            "swsh",
+            "sv",
+            "champions"
+          ],
+          "in": "query",
+          "name": "edition",
+          "required": true,
+          "type": "string",
+          "x-example": "sv"
+        },
+        {
+          "description": "Move id from serebii-attackdex-move-list, for example thunderbolt",
+          "in": "query",
+          "name": "move",
+          "required": true,
+          "type": "string",
+          "x-example": "thunderbolt"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-attackdex-move-list": {
+      "id": "serebii-attackdex-move-list",
+      "method": "GET",
+      "path": "/serebii/attackdex/move-list",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "edition",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "rby",
+            "gs",
+            "rs",
+            "dp",
+            "bw",
+            "xy",
+            "sm",
+            "swsh",
+            "sv",
+            "champions"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "AttackDex edition (generation)",
+          "enum": [
+            "rby",
+            "gs",
+            "rs",
+            "dp",
+            "bw",
+            "xy",
+            "sm",
+            "swsh",
+            "sv",
+            "champions"
+          ],
+          "in": "query",
+          "name": "edition",
+          "required": true,
+          "type": "string",
+          "x-example": "sv"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-itemdex-item": {
+      "id": "serebii-itemdex-item",
+      "method": "GET",
+      "path": "/serebii/itemdex/item",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "item",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Item id from serebii-itemdex-item-list, for example leftovers",
+          "in": "query",
+          "name": "item",
+          "required": true,
+          "type": "string",
+          "x-example": "leftovers"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-itemdex-item-list": {
+      "id": "serebii-itemdex-item-list",
+      "method": "GET",
+      "path": "/serebii/itemdex/item-list",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-news": {
+      "id": "serebii-news",
+      "method": "GET",
+      "path": "/serebii/news",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "month",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "date",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Archive month as YYYY-MM, 2008-07 or later; cannot be combined with date",
+          "in": "query",
+          "name": "month",
+          "type": "string"
+        },
+        {
+          "description": "Single day as YYYY-MM-DD; cannot be combined with month",
+          "in": "query",
+          "name": "date",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokedex-pokemon": {
+      "id": "serebii-pokedex-pokemon",
+      "method": "GET",
+      "path": "/serebii/pokedex/pokemon",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "edition",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "rby",
+            "gs",
+            "rs",
+            "dp",
+            "bw",
+            "xy",
+            "sm",
+            "swsh",
+            "sv",
+            "champions"
+          ]
+        },
+        {
+          "name": "pokemon",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Pokédex edition",
+          "enum": [
+            "rby",
+            "gs",
+            "rs",
+            "dp",
+            "bw",
+            "xy",
+            "sm",
+            "swsh",
+            "sv",
+            "champions"
+          ],
+          "in": "query",
+          "name": "edition",
+          "required": true,
+          "type": "string",
+          "x-example": "sv"
+        },
+        {
+          "description": "Species id from serebii-pokedex-pokemon-list: 025 for rby-sm, pikachu for swsh, sv and champions",
+          "in": "query",
+          "name": "pokemon",
+          "required": true,
+          "type": "string",
+          "x-example": "pikachu"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokedex-pokemon-list": {
+      "id": "serebii-pokedex-pokemon-list",
+      "method": "GET",
+      "path": "/serebii/pokedex/pokemon-list",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "edition",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "rby",
+            "gs",
+            "rs",
+            "dp",
+            "bw",
+            "xy",
+            "sm",
+            "swsh",
+            "sv",
+            "champions"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Pokédex edition",
+          "enum": [
+            "rby",
+            "gs",
+            "rs",
+            "dp",
+            "bw",
+            "xy",
+            "sm",
+            "swsh",
+            "sv",
+            "champions"
+          ],
+          "in": "query",
+          "name": "edition",
+          "required": true,
+          "type": "string",
+          "x-example": "sv"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-event-detail-community-day": {
+      "id": "serebii-pokemongo-event-detail-community-day",
+      "method": "GET",
+      "path": "/serebii/pokemongo/communityday/{filename}",
+      "pathParams": [
+        "filename"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native event page filename returned by the Community Day list",
+          "in": "path",
+          "name": "filename",
+          "required": true,
+          "type": "string",
+          "x-example": "november2026.shtml"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-eggs": {
+      "id": "serebii-pokemongo-eggs",
+      "method": "GET",
+      "path": "/serebii/pokemongo/eggs",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-event-categories": {
+      "id": "serebii-pokemongo-event-categories",
+      "method": "GET",
+      "path": "/serebii/pokemongo/event-categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-event-only-moves": {
+      "id": "serebii-pokemongo-event-only-moves",
+      "method": "GET",
+      "path": "/serebii/pokemongo/event-only-moves",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-event-only-research": {
+      "id": "serebii-pokemongo-event-only-research",
+      "method": "GET",
+      "path": "/serebii/pokemongo/event-only-research",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-events": {
+      "id": "serebii-pokemongo-events",
+      "method": "GET",
+      "path": "/serebii/pokemongo/events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "events.shtml",
+            "reallifeevents.shtml",
+            "ticketevents.shtml",
+            "communityday.shtml",
+            "raidday.shtml",
+            "maxbattleday.shtml",
+            "incenseday.shtml",
+            "limitedresearchday.shtml",
+            "hatchday.shtml"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native event page filename from event-categories",
+          "enum": [
+            "events.shtml",
+            "reallifeevents.shtml",
+            "ticketevents.shtml",
+            "communityday.shtml",
+            "raidday.shtml",
+            "maxbattleday.shtml",
+            "incenseday.shtml",
+            "limitedresearchday.shtml",
+            "hatchday.shtml"
+          ],
+          "in": "query",
+          "name": "category",
+          "required": true,
+          "type": "string",
+          "x-example": "events.shtml"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-event-detail-global": {
+      "id": "serebii-pokemongo-event-detail-global",
+      "method": "GET",
+      "path": "/serebii/pokemongo/events/{filename}",
+      "pathParams": [
+        "filename"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native event page filename returned by the Global Events list",
+          "in": "path",
+          "name": "filename",
+          "required": true,
+          "type": "string",
+          "x-example": "worldspaceweek.shtml"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-event-detail-hatch-day": {
+      "id": "serebii-pokemongo-event-detail-hatch-day",
+      "method": "GET",
+      "path": "/serebii/pokemongo/hatchday/{filename}",
+      "pathParams": [
+        "filename"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native event page filename returned by the Hatch Day list",
+          "in": "path",
+          "name": "filename",
+          "required": true,
+          "type": "string",
+          "x-example": "sandileday.shtml"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-event-detail-incense-day": {
+      "id": "serebii-pokemongo-event-detail-incense-day",
+      "method": "GET",
+      "path": "/serebii/pokemongo/incenseday/{filename}",
+      "pathParams": [
+        "filename"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native event page filename returned by the Incense Day list",
+          "in": "path",
+          "name": "filename",
+          "required": true,
+          "type": "string",
+          "x-example": "skorupiday.shtml"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-event-detail-research-day": {
+      "id": "serebii-pokemongo-event-detail-research-day",
+      "method": "GET",
+      "path": "/serebii/pokemongo/limitedresearchday/{filename}",
+      "pathParams": [
+        "filename"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native event page filename returned by the Research Day list",
+          "in": "path",
+          "name": "filename",
+          "required": true,
+          "type": "string",
+          "x-example": "celestialday.shtml"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-event-detail-max-battle-day": {
+      "id": "serebii-pokemongo-event-detail-max-battle-day",
+      "method": "GET",
+      "path": "/serebii/pokemongo/maxbattleday/{filename}",
+      "pathParams": [
+        "filename"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native event page filename returned by the Max Battle Day list",
+          "in": "path",
+          "name": "filename",
+          "required": true,
+          "type": "string",
+          "x-example": "eternatusreturns.shtml"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-page": {
+      "id": "serebii-pokemongo-page",
+      "method": "GET",
+      "path": "/serebii/pokemongo/page",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "backgrounds",
+            "buddy",
+            "evolution",
+            "exclusives",
+            "fieldresearch",
+            "gobattleleague",
+            "items",
+            "masterworkresearch",
+            "maxbattles",
+            "medals",
+            "megaevolution",
+            "moves",
+            "seasons",
+            "shadowpokemon",
+            "shiny",
+            "specialresearch",
+            "stickers",
+            "teamgorockettakeovers",
+            "tms",
+            "todaysviewresearch",
+            "weather"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Pokémon GO list page (the Serebii file name under /pokemongo/)",
+          "enum": [
+            "backgrounds",
+            "buddy",
+            "evolution",
+            "exclusives",
+            "fieldresearch",
+            "gobattleleague",
+            "items",
+            "masterworkresearch",
+            "maxbattles",
+            "medals",
+            "megaevolution",
+            "moves",
+            "seasons",
+            "shadowpokemon",
+            "shiny",
+            "specialresearch",
+            "stickers",
+            "teamgorockettakeovers",
+            "tms",
+            "todaysviewresearch",
+            "weather"
+          ],
+          "in": "query",
+          "name": "page",
+          "required": true,
+          "type": "string",
+          "x-example": "shiny"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-pokemon": {
+      "id": "serebii-pokemongo-pokemon",
+      "method": "GET",
+      "path": "/serebii/pokemongo/pokemon",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "number",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "National Dex number from serebii-pokemongo-pokemon-list, for example 025 or 1000",
+          "in": "query",
+          "name": "number",
+          "required": true,
+          "type": "string",
+          "x-example": "025"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-pokemon-list": {
+      "id": "serebii-pokemongo-pokemon-list",
+      "method": "GET",
+      "path": "/serebii/pokemongo/pokemon-list",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-raid-bosses": {
+      "id": "serebii-pokemongo-raid-bosses",
+      "method": "GET",
+      "path": "/serebii/pokemongo/raid-bosses",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-event-detail-raid-day": {
+      "id": "serebii-pokemongo-event-detail-raid-day",
+      "method": "GET",
+      "path": "/serebii/pokemongo/raidday/{filename}",
+      "pathParams": [
+        "filename"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native event page filename returned by the Raid Day list",
+          "in": "path",
+          "name": "filename",
+          "required": true,
+          "type": "string",
+          "x-example": "megachandelureday.shtml"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-event-detail-real-life": {
+      "id": "serebii-pokemongo-event-detail-real-life",
+      "method": "GET",
+      "path": "/serebii/pokemongo/reallifeevents/{filename}",
+      "pathParams": [
+        "filename"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native event page filename returned by the Real Life Events list",
+          "in": "path",
+          "name": "filename",
+          "required": true,
+          "type": "string",
+          "x-example": "pokexcitingtaipei.shtml"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-spotlight-hours": {
+      "id": "serebii-pokemongo-spotlight-hours",
+      "method": "GET",
+      "path": "/serebii/pokemongo/spotlight-hours",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-team-go-rocket": {
+      "id": "serebii-pokemongo-team-go-rocket",
+      "method": "GET",
+      "path": "/serebii/pokemongo/team-go-rocket",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-event-detail-ticket": {
+      "id": "serebii-pokemongo-event-detail-ticket",
+      "method": "GET",
+      "path": "/serebii/pokemongo/ticketevents/{filename}",
+      "pathParams": [
+        "filename"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native event page filename returned by the Ticket Events list",
+          "in": "path",
+          "name": "filename",
+          "required": true,
+          "type": "string",
+          "x-example": "pokemongofest2023.shtml"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-pokemongo-unown-events": {
+      "id": "serebii-pokemongo-unown-events",
+      "method": "GET",
+      "path": "/serebii/pokemongo/unown-events",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-scarletviolet-tera-raid-events": {
+      "id": "serebii-scarletviolet-tera-raid-events",
+      "method": "GET",
+      "path": "/serebii/scarletviolet/tera-raid-events",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "serebii-serial-codes": {
+      "id": "serebii-serial-codes",
+      "method": "GET",
+      "path": "/serebii/serial-codes",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "scarletviolet",
+            "legendsz-a",
+            "pokemonchampions",
+            "pokemonpokopia",
+            "swordshield",
+            "brilliantdiamondshiningpearl",
+            "legendsarceus",
+            "letsgopikachueevee",
+            "ultrasunultramoon",
+            "sunmoon",
+            "xy"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Game section",
+          "enum": [
+            "scarletviolet",
+            "legendsz-a",
+            "pokemonchampions",
+            "pokemonpokopia",
+            "swordshield",
+            "brilliantdiamondshiningpearl",
+            "legendsarceus",
+            "letsgopikachueevee",
+            "ultrasunultramoon",
+            "sunmoon",
+            "xy"
+          ],
+          "in": "query",
+          "name": "game",
+          "required": true,
+          "type": "string",
+          "x-example": "scarletviolet"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
