@@ -1,0 +1,40 @@
+# Crawlora Serebii JavaScript Client Operations
+
+Generated from `openapi/public.json`. Deprecated, admin, and internal operations are excluded from this SDK contract.
+
+Total operations: `32`
+
+| Group | SDK method | Operation ID | HTTP | Params | Auth | Response | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| serebii | `serebii.abilitydexAbility` | `serebii-abilitydex-ability` | `GET /serebii/abilitydex/ability` | `ability` (query string required) | `ApiKeyAuth` | `SerebiiAbilitydexAbilityResponse` |  |
+| serebii | `serebii.abilitydexAbilityList` | `serebii-abilitydex-ability-list` | `GET /serebii/abilitydex/ability-list` | none | `ApiKeyAuth` | `SerebiiAbilitydexAbilityListResponse` |  |
+| serebii | `serebii.attackdexMove` | `serebii-attackdex-move` | `GET /serebii/attackdex/move` | `edition` (query "rby" \| "gs" \| "rs" \| "dp" \| "bw" \| "xy" \| "sm" \| "swsh" \| "sv" \| "champions" required)<br>`move` (query string required) | `ApiKeyAuth` | `SerebiiAttackdexMoveResponse` |  |
+| serebii | `serebii.attackdexMoveList` | `serebii-attackdex-move-list` | `GET /serebii/attackdex/move-list` | `edition` (query "rby" \| "gs" \| "rs" \| "dp" \| "bw" \| "xy" \| "sm" \| "swsh" \| "sv" \| "champions" required) | `ApiKeyAuth` | `SerebiiAttackdexMoveListResponse` |  |
+| serebii | `serebii.itemdexItem` | `serebii-itemdex-item` | `GET /serebii/itemdex/item` | `item` (query string required) | `ApiKeyAuth` | `SerebiiItemdexItemResponse` |  |
+| serebii | `serebii.itemdexItemList` | `serebii-itemdex-item-list` | `GET /serebii/itemdex/item-list` | none | `ApiKeyAuth` | `SerebiiItemdexItemListResponse` |  |
+| serebii | `serebii.news` | `serebii-news` | `GET /serebii/news` | `month` (query string)<br>`date` (query string) | `ApiKeyAuth` | `SerebiiNewsResponse` |  |
+| serebii | `serebii.pokedexPokemon` | `serebii-pokedex-pokemon` | `GET /serebii/pokedex/pokemon` | `edition` (query "rby" \| "gs" \| "rs" \| "dp" \| "bw" \| "xy" \| "sm" \| "swsh" \| "sv" \| "champions" required)<br>`pokemon` (query string required) | `ApiKeyAuth` | `SerebiiPokedexPokemonResponse` |  |
+| serebii | `serebii.pokedexPokemonList` | `serebii-pokedex-pokemon-list` | `GET /serebii/pokedex/pokemon-list` | `edition` (query "rby" \| "gs" \| "rs" \| "dp" \| "bw" \| "xy" \| "sm" \| "swsh" \| "sv" \| "champions" required) | `ApiKeyAuth` | `SerebiiPokedexPokemonListResponse` |  |
+| serebii | `serebii.pokemongoEventDetailCommunityDay` | `serebii-pokemongo-event-detail-community-day` | `GET /serebii/pokemongo/communityday/{filename}` | `filename` (path string required) | `ApiKeyAuth` | `SerebiiPokemongoEventDetailCommunityDayResponse` |  |
+| serebii | `serebii.pokemongoEggs` | `serebii-pokemongo-eggs` | `GET /serebii/pokemongo/eggs` | none | `ApiKeyAuth` | `SerebiiPokemongoEggsResponse` |  |
+| serebii | `serebii.pokemongoEventCategories` | `serebii-pokemongo-event-categories` | `GET /serebii/pokemongo/event-categories` | none | `ApiKeyAuth` | `SerebiiPokemongoEventCategoriesResponse` |  |
+| serebii | `serebii.pokemongoEventOnlyMoves` | `serebii-pokemongo-event-only-moves` | `GET /serebii/pokemongo/event-only-moves` | none | `ApiKeyAuth` | `SerebiiPokemongoEventOnlyMovesResponse` |  |
+| serebii | `serebii.pokemongoEventOnlyResearch` | `serebii-pokemongo-event-only-research` | `GET /serebii/pokemongo/event-only-research` | none | `ApiKeyAuth` | `SerebiiPokemongoEventOnlyResearchResponse` |  |
+| serebii | `serebii.pokemongoEvents` | `serebii-pokemongo-events` | `GET /serebii/pokemongo/events` | `category` (query "events.shtml" \| "reallifeevents.shtml" \| "ticketevents.shtml" \| "communityday.shtml" \| "raidday.shtml" \| "maxbattleday.shtml" \| "incenseday.shtml" \| "limitedresearchday.shtml" \| "hatchday.shtml" required) | `ApiKeyAuth` | `SerebiiPokemongoEventsResponse` |  |
+| serebii | `serebii.pokemongoEventDetailGlobal` | `serebii-pokemongo-event-detail-global` | `GET /serebii/pokemongo/events/{filename}` | `filename` (path string required) | `ApiKeyAuth` | `SerebiiPokemongoEventDetailGlobalResponse` |  |
+| serebii | `serebii.pokemongoEventDetailHatchDay` | `serebii-pokemongo-event-detail-hatch-day` | `GET /serebii/pokemongo/hatchday/{filename}` | `filename` (path string required) | `ApiKeyAuth` | `SerebiiPokemongoEventDetailHatchDayResponse` |  |
+| serebii | `serebii.pokemongoEventDetailIncenseDay` | `serebii-pokemongo-event-detail-incense-day` | `GET /serebii/pokemongo/incenseday/{filename}` | `filename` (path string required) | `ApiKeyAuth` | `SerebiiPokemongoEventDetailIncenseDayResponse` |  |
+| serebii | `serebii.pokemongoEventDetailResearchDay` | `serebii-pokemongo-event-detail-research-day` | `GET /serebii/pokemongo/limitedresearchday/{filename}` | `filename` (path string required) | `ApiKeyAuth` | `SerebiiPokemongoEventDetailResearchDayResponse` |  |
+| serebii | `serebii.pokemongoEventDetailMaxBattleDay` | `serebii-pokemongo-event-detail-max-battle-day` | `GET /serebii/pokemongo/maxbattleday/{filename}` | `filename` (path string required) | `ApiKeyAuth` | `SerebiiPokemongoEventDetailMaxBattleDayResponse` |  |
+| serebii | `serebii.pokemongoPage` | `serebii-pokemongo-page` | `GET /serebii/pokemongo/page` | `page` (query "backgrounds" \| "buddy" \| "evolution" \| "exclusives" \| "fieldresearch" \| "gobattleleague" \| "items" \| "masterworkresearch" \| "maxbattles" \| "medals" \| "megaevolution" \| "moves" \| "seasons" \| "shadowpokemon" \| "shiny" \| "specialresearch" \| "stickers" \| "teamgorockettakeovers" \| "tms" \| "todaysviewresearch" \| "weather" required) | `ApiKeyAuth` | `SerebiiPokemongoPageResponse` |  |
+| serebii | `serebii.pokemongoPokemon` | `serebii-pokemongo-pokemon` | `GET /serebii/pokemongo/pokemon` | `number` (query string required) | `ApiKeyAuth` | `SerebiiPokemongoPokemonResponse` |  |
+| serebii | `serebii.pokemongoPokemonList` | `serebii-pokemongo-pokemon-list` | `GET /serebii/pokemongo/pokemon-list` | none | `ApiKeyAuth` | `SerebiiPokemongoPokemonListResponse` |  |
+| serebii | `serebii.pokemongoRaidBosses` | `serebii-pokemongo-raid-bosses` | `GET /serebii/pokemongo/raid-bosses` | none | `ApiKeyAuth` | `SerebiiPokemongoRaidBossesResponse` |  |
+| serebii | `serebii.pokemongoEventDetailRaidDay` | `serebii-pokemongo-event-detail-raid-day` | `GET /serebii/pokemongo/raidday/{filename}` | `filename` (path string required) | `ApiKeyAuth` | `SerebiiPokemongoEventDetailRaidDayResponse` |  |
+| serebii | `serebii.pokemongoEventDetailRealLife` | `serebii-pokemongo-event-detail-real-life` | `GET /serebii/pokemongo/reallifeevents/{filename}` | `filename` (path string required) | `ApiKeyAuth` | `SerebiiPokemongoEventDetailRealLifeResponse` |  |
+| serebii | `serebii.pokemongoSpotlightHours` | `serebii-pokemongo-spotlight-hours` | `GET /serebii/pokemongo/spotlight-hours` | none | `ApiKeyAuth` | `SerebiiPokemongoSpotlightHoursResponse` |  |
+| serebii | `serebii.pokemongoTeamGoRocket` | `serebii-pokemongo-team-go-rocket` | `GET /serebii/pokemongo/team-go-rocket` | none | `ApiKeyAuth` | `SerebiiPokemongoTeamGoRocketResponse` |  |
+| serebii | `serebii.pokemongoEventDetailTicket` | `serebii-pokemongo-event-detail-ticket` | `GET /serebii/pokemongo/ticketevents/{filename}` | `filename` (path string required) | `ApiKeyAuth` | `SerebiiPokemongoEventDetailTicketResponse` |  |
+| serebii | `serebii.pokemongoUnownEvents` | `serebii-pokemongo-unown-events` | `GET /serebii/pokemongo/unown-events` | none | `ApiKeyAuth` | `SerebiiPokemongoUnownEventsResponse` |  |
+| serebii | `serebii.scarletvioletTeraRaidEvents` | `serebii-scarletviolet-tera-raid-events` | `GET /serebii/scarletviolet/tera-raid-events` | none | `ApiKeyAuth` | `SerebiiScarletvioletTeraRaidEventsResponse` |  |
+| serebii | `serebii.serialCodes` | `serebii-serial-codes` | `GET /serebii/serial-codes` | `game` (query "scarletviolet" \| "legendsz-a" \| "pokemonchampions" \| "pokemonpokopia" \| "swordshield" \| "brilliantdiamondshiningpearl" \| "legendsarceus" \| "letsgopikachueevee" \| "ultrasunultramoon" \| "sunmoon" \| "xy" required) | `ApiKeyAuth` | `SerebiiSerialCodesResponse` |  |
